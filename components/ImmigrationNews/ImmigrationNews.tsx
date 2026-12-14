@@ -11,6 +11,7 @@ import { NewsFooter } from "./NewsFooter";
 import { NewsTicker } from "./NewsTicker";
 import { NewsModal } from "./NewsModal";
 import { MobileNewsCarouselGrouped } from "./MobileNewsCarouselGrouped";
+import InstagramFeed from "./InstagramFeed";
 
 const ITEMS_PER_PAGE = 15;
 
@@ -205,58 +206,65 @@ export default function ImmigrationNews() {
         translating={translating}
       />
 
-      <NewsFilters show={showFilters} theme={theme} {...filterProps} />
+      <InstagramFeed archiveItems={news} />
 
-      {!isMobile && (
-        <NewsTicker
-          items={displayNews}
-          onItemClick={handleNewsItemClick}
-          onDateFilter={filterProps.setSpecificDate}
-        />
-      )}
+      <section className={styles.archiveSection} aria-labelledby="news-archive-title">
+        <div className={styles.archiveHeading}>
+          <p>News archive</p>
+          <h2 id="news-archive-title">Updates and explainers</h2>
+          <span>Saved stories, policy coverage and community updates.</span>
+        </div>
+
+        <NewsFilters show={showFilters} theme={theme} {...filterProps} />
+
+        {!isMobile && (
+          <NewsTicker
+            items={displayNews}
+            onItemClick={handleNewsItemClick}
+            onDateFilter={filterProps.setSpecificDate}
+          />
+        )}
 
       {/* Conditional Rendering based on Device Type */}
-      {!isMobile ? (
-        <div className={styles.desktopGridWrapper}>
-          <NewsGrid news={displayNews} darkMode={darkMode} theme={theme} onItemClick={handleNewsItemClick} />
-        </div>
-      ) : (
-        <div className={styles.mobileFeedWrapper}>
-          <MobileNewsCarouselGrouped
-            news={displayNews}
-            darkMode={darkMode}
-            theme={theme}
-            onItemClick={handleNewsItemClick}
-          />
-        </div>
-      )}
+        {!isMobile ? (
+          <div className={styles.desktopGridWrapper}>
+            <NewsGrid news={displayNews} darkMode={darkMode} theme={theme} onItemClick={handleNewsItemClick} />
+          </div>
+        ) : (
+          <div className={styles.mobileFeedWrapper}>
+            <MobileNewsCarouselGrouped
+              news={displayNews}
+              darkMode={darkMode}
+              theme={theme}
+              onItemClick={handleNewsItemClick}
+            />
+          </div>
+        )}
 
       {/* Footer: Showing X of Y */}
-      {(
-
         <NewsFooter
           total={totalCount}
           shown={displayNews.length}
           theme={theme}
         />
-      )}
 
       {/* Load More Button */}
-      {hasMore && !filterProps.specificDate && (
-        <div className={styles.loadMoreWrapper}>
-          <button
-            className={styles.loadMoreModern}
-            onClick={handleLoadMore}
-            disabled={fetchingMore}
-          >
-            {fetchingMore ? (
-              <span className={styles.loaderSmall}></span>
-            ) : (
-              <span>Load More News</span>
-            )}
-          </button>
-        </div>
-      )}
+        {hasMore && !filterProps.specificDate && (
+          <div className={styles.loadMoreWrapper}>
+            <button
+              className={styles.loadMoreModern}
+              onClick={handleLoadMore}
+              disabled={fetchingMore}
+            >
+              {fetchingMore ? (
+                <span className={styles.loaderSmall}></span>
+              ) : (
+                <span>Load More News</span>
+              )}
+            </button>
+          </div>
+        )}
+      </section>
     </div>
   );
 }
