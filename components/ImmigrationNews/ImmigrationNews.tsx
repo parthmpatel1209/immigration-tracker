@@ -11,7 +11,7 @@ import { NewsFooter } from "./NewsFooter";
 import { NewsTicker } from "./NewsTicker";
 import { NewsModal } from "./NewsModal";
 import { MobileNewsCarouselGrouped } from "./MobileNewsCarouselGrouped";
-import InstagramFeed from "./InstagramFeed";
+import InstagramProfileEmbed from "./InstagramProfileEmbed";
 
 const ITEMS_PER_PAGE = 15;
 
@@ -206,7 +206,7 @@ export default function ImmigrationNews() {
         translating={translating}
       />
 
-      <InstagramFeed archiveItems={news} />
+      <InstagramProfileEmbed />
 
       <section className={styles.archiveSection} aria-labelledby="news-archive-title">
         <div className={styles.archiveHeading}>
